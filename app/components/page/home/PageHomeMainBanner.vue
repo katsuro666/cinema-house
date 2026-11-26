@@ -3,7 +3,7 @@ import { ROUTES } from '~/constants/routes'
 
 const router = useRouter()
 const goToMovie = (id: string) => {
-  router.push(`/${ROUTES.MOVIE}/${id}`)
+  router.push(`${ROUTES.MOVIE}/${id}`)
 }
 </script>
 
