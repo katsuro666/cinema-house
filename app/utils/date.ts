@@ -1,30 +1,37 @@
+import { differenceInDays, format, isValid, parseISO } from 'date-fns'
+import { ru } from 'date-fns/locale'
+
 export const isPremiere = (date?: string | null) => {
   if (!date) return false
 
-  const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000
+  const releaseDate = parseISO(date)
+  if (!isValid(releaseDate)) return false
 
-  const releaseTime = new Date(date).getTime()
-  const now = Date.now()
-  const diff = now - releaseTime
+  const diffDays = differenceInDays(new Date(), releaseDate)
 
   // diff >= 0 означает, что дата релиза уже наступила (не в будущем)
   // diff <= TWO_WEEKS_MS означает, что с момента выхода прошло не больше 14 дней
-  return diff >= 0 && diff <= TWO_WEEKS_MS
+  return diffDays >= 0 && diffDays <= 14
 }
 
 export const formattedReleaseDate = (date?: string | null, withYear = false) => {
   if (!date) return ''
 
-  return new Intl.DateTimeFormat('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    ...(withYear && { year: 'numeric' })
-  }).format(new Date(date))
+  const parsedDate = parseISO(date)
+  if (!isValid(parsedDate)) return ''
+
+  const pattern = withYear ? 'd MMMM yyyy' : 'd MMMM'
+
+  return format(parsedDate, pattern, { locale: ru })
 }
+
 export const formattedReleaseYear = (date?: string | null) => {
   if (!date) return ''
 
-  return new Date(date).getFullYear().toString()
+  const parsedDate = parseISO(date)
+  if (!isValid(parsedDate)) return ''
+
+  return format(parsedDate, 'yyyy')
 }
 
 export const formattedRuntime = (runtime?: number | null) => {
