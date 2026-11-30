@@ -40,5 +40,8 @@ export const formattedRuntime = (runtime?: number | null) => {
   const hours = Math.floor(runtime / 60)
   const minutes = runtime % 60
 
-  return hours ? `${hours} ч ${minutes} мин` : `${minutes} мин`
+  if (!hours) return `${minutes} мин`
+  if (!minutes) return `${hours} ч`
+
+  return `${hours} ч ${minutes} мин`
 }

@@ -14,7 +14,12 @@ export const getMediaRoute = (item: TrendingAll200ResultsItem | SearchMulti200Re
 }
 
 export const getProductionCountries = (countries?: { iso_3166_1?: string; name?: string }[]) => {
-  return countries?.length ? countries.map((country) => country.name).join(', ') : ''
+  return countries?.length
+    ? countries
+        .map((country) => country.name)
+        .filter(Boolean)
+        .join(', ')
+    : ''
 }
 
 export const isTvDetails = (
