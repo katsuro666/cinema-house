@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import { defineVitestConfig } from '@nuxt/test-utils/config'
 
-export default defineConfig({
+export default defineVitestConfig({
   resolve: {
     alias: {
       '~': fileURLToPath(new URL('./app', import.meta.url))
@@ -14,6 +14,7 @@ export default defineConfig({
       reporter: ['html'],
       include: ['app/**/*.ts'],
       exclude: ['app/api/**', 'app/constants/**']
-    }
+    },
+    hookTimeout: 30000
   }
 })
