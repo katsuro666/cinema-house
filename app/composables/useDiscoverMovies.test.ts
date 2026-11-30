@@ -8,6 +8,12 @@ vi.mock('~/api/generated/endpoints', () => ({
   discoverMovie: vi.fn()
 }))
 
+const createMockResponse = <T>(data: T) => ({
+  data,
+  status: 200 as const,
+  headers: new Headers()
+})
+
 describe('useDiscoverMovies', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -16,9 +22,7 @@ describe('useDiscoverMovies', () => {
 
   it('Вызывает discoverMovie с языком по умолчанию и возвращает список фильмов', async () => {
     const mockMovies = [{ id: 1, title: 'Inception' }]
-    vi.mocked(discoverMovie).mockResolvedValue({
-      data: { results: mockMovies }
-    } as any)
+    vi.mocked(discoverMovie).mockResolvedValue(createMockResponse({ results: mockMovies }))
 
     const { movies, status } = useDiscoverMovies({ page: 1 })
 
@@ -34,9 +38,7 @@ describe('useDiscoverMovies', () => {
   })
 
   it('Переопределяет язык, если он явно передан в параметрах', async () => {
-    vi.mocked(discoverMovie).mockResolvedValue({
-      data: { results: [] }
-    } as any)
+    vi.mocked(discoverMovie).mockResolvedValue(createMockResponse({ results: [] }))
 
     const { status } = useDiscoverMovies({ language: 'en-US', page: 2 })
 
@@ -51,9 +53,7 @@ describe('useDiscoverMovies', () => {
   })
 
   it('Возвращает пустой массив, если в ответе API нет results', async () => {
-    vi.mocked(discoverMovie).mockResolvedValue({
-      data: {}
-    } as any)
+    vi.mocked(discoverMovie).mockResolvedValue(createMockResponse({}))
 
     const { movies, status } = useDiscoverMovies({ page: 1 })
 
