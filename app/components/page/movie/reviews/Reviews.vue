@@ -23,8 +23,9 @@ const showAllReviews = () => (visibleReviewsCount.value = 100)
       <PageMovieReviewsItem v-for="review in visibleReviews" :key="review.id" :review="review" />
 
       <UButton
-        v-if="visibleReviews.length > visibleReviewsCount"
+        v-if="(reviews?.length ?? 0) > visibleReviewsCount"
         label="Посмотреть всё"
+        data-testid="show-all-btn"
         size="2xl"
         variant="outline"
         color="white"
