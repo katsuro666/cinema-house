@@ -16,12 +16,20 @@ const emitOpenComments = () => {
 }
 
 const like = () => {
-  isLiked.value ? likesCount.value-- : likesCount.value++
+  if (isLiked.value) {
+    likesCount.value--
+  } else {
+    likesCount.value++
+  }
   toggleLike()
 }
 
 const dislike = () => {
-  isDisliked.value ? dislikesCount.value-- : dislikesCount.value++
+  if (isDisliked.value) {
+    dislikesCount.value--
+  } else {
+    dislikesCount.value++
+  }
   toggleDislike()
 }
 </script>
