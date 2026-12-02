@@ -1,5 +1,4 @@
 import type { GenreMovieList200GenresItem } from '~/api/generated/model'
-import { sentenceCase } from 'change-case'
 
 export const useMoviesByGenres = (genres: MaybeRefOrGetter<GenreMovieList200GenresItem[]>) => {
   const genresList = computed(() => toValue(genres))
@@ -14,7 +13,7 @@ export const useMoviesByGenres = (genres: MaybeRefOrGetter<GenreMovieList200Genr
 
   const moviesByGenre = computed(() => {
     return genresList.value.map((genre, index) => ({
-      genre: genre.name ? sentenceCase(genre.name) : 'Без жанра',
+      genre: genre.name ? capitalize(genre.name) : 'Без жанра',
       genreId: genre.id,
       movies: queries[index]?.movies.value ?? [],
       status: queries[index]?.status.value ?? 'idle'

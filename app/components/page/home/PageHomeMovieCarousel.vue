@@ -28,11 +28,13 @@ const isLoading = computed(() => status.value === 'pending' || !swiper.value?.mo
       :slides-per-view="'auto'"
       :space-between="-40"
       :loop="true"
+      :loop-prevents-sliding="false"
+      :prevent-interaction-on-transition="false"
       :speed="700"
       :grab-cursor="true"
       effect="creative"
       :creative-effect="{
-        limitProgress: 3,
+        limitProgress: 2,
         prev: { translate: ['-82%', 0, -260], scale: 0.7, opacity: 0.45 },
         next: { translate: ['72%', 0, -260], scale: 0.78, opacity: 0.72 }
       }"

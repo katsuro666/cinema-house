@@ -16,38 +16,51 @@ const emitOpenComments = () => {
 }
 
 const like = () => {
-  isLiked.value ? likesCount.value-- : likesCount.value++
+  if (isLiked.value) {
+    likesCount.value--
+  } else {
+    likesCount.value++
+  }
   toggleLike()
 }
 
 const dislike = () => {
-  isDisliked.value ? dislikesCount.value-- : dislikesCount.value++
+  if (isDisliked.value) {
+    dislikesCount.value--
+  } else {
+    dislikesCount.value++
+  }
   toggleDislike()
 }
 </script>
 
 <template>
   <div class="flex w-fit gap-5">
-    <div
-      class="flex items-center gap-2.5"
-      :class="isCommentsOpened ? 'text-white' : 'text-white-50'"
-    >
-      <UIcon
-        name="i-lucide-message-circle"
-        class="size-5 cursor-pointer"
-        @click="emitOpenComments"
-      />
-      <span>1</span>
-    </div>
+    <UButton
+      label="1"
+      variant="link"
+      :color="isCommentsOpened ? 'white' : 'white-50'"
+      icon="i-lucide-message-circle"
+      data-testid="comments-btn"
+      @click="emitOpenComments"
+    />
 
-    <div class="flex items-center gap-2.5" :class="isLiked ? 'text-white' : 'text-white-50'">
-      <UIcon name="i-lucide-thumbs-up" class="size-5 cursor-pointer" @click="like()" />
-      <span>{{ likesCount }}</span>
-    </div>
+    <UButton
+      :label="likesCount.toString()"
+      variant="link"
+      :color="isLiked ? 'white' : 'white-50'"
+      icon="i-lucide-thumbs-up"
+      data-testid="likes-btn"
+      @click="like()"
+    />
 
-    <div class="flex items-center gap-2.5" :class="isDisliked ? 'text-white' : 'text-white-50'">
-      <UIcon name="i-lucide-thumbs-down" class="size-5 cursor-pointer" @click="dislike()" />
-      <span>{{ dislikesCount }}</span>
-    </div>
+    <UButton
+      :label="dislikesCount.toString()"
+      variant="link"
+      :color="isDisliked ? 'white' : 'white-50'"
+      icon="i-lucide-thumbs-down"
+      data-testid="dislikes-btn"
+      @click="dislike()"
+    />
   </div>
 </template>

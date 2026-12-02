@@ -2,12 +2,12 @@
 import { ROUTES } from '~/constants/routes'
 
 const router = useRouter()
-const { genres } = storeToRefs(useGenresStore())
+const { moviesGenres } = storeToRefs(useGenresStore())
 
-const { moviesByGenre } = useMoviesByGenres(computed(() => genres.value.slice(0, 5)))
+const { moviesByGenre } = useMoviesByGenres(computed(() => moviesGenres.value.slice(0, 5)))
 
 const goToMovie = (id: string) => {
-  router.push(`/${ROUTES.MOVIE}/${id}`)
+  router.push(`${ROUTES.MOVIE}/${id}`)
 }
 </script>
 
