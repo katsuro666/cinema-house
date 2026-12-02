@@ -20,7 +20,14 @@ export default defineAppConfig({
         size: {
           '2xl': 'py-4.5 px-6'
         }
-      }
+      },
+      compoundVariants: [
+        {
+          color: 'white',
+          variant: 'solid',
+          class: 'text-black'
+        }
+      ]
     }
   }
 })
