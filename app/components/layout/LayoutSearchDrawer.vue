@@ -111,7 +111,7 @@ watchDebounced(
 
       <UInput
         v-model="searchQuery"
-        icon="i-lucide-search"
+        leading-icon="i-lucide-search"
         size="xs"
         variant="none"
         placeholder="Название фильма, сериала, или имя актёра, режиссёра"
