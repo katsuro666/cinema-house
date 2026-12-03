@@ -55,11 +55,6 @@ const displayedPeople = computed(() =>
   isQueryActive.value ? searchedPeople.value : trendingPeople.value
 )
 
-const getPersonRole = (department?: string) => {
-  if (!department) return 'Неизвестно'
-  return isActor(department) ? 'Актёр' : 'Режиссёр'
-}
-
 watch(isOpen, (open) => {
   if (!open) clearSearch()
 })
@@ -145,85 +140,15 @@ watchDebounced(
     </template>
 
     <template #body>
-      <div class="mx-auto max-w-[1100px]">
-        <div v-if="searchStatus === SEARCH_STATUSES.LOADING" class="flex flex-col gap-6">
-          <USkeleton class="h-10 w-[180px]" />
-
-          <div class="mt-2 grid grid-cols-3 gap-4">
-            <div v-for="i in 6" class="flex gap-2">
-              <USkeleton class="h-[75px] w-[154px] rounded-md" />
-              <USkeleton class="h-4 w-[100px]" />
-            </div>
-          </div>
-
-          <USkeleton class="mt-6 h-4 w-[150px]" />
-
-          <div class="grid grid-cols-3 gap-6">
-            <div v-for="i in 6" class="flex flex-col gap-1">
-              <USkeleton class="h-4 w-[130px]" />
-              <USkeleton class="h-3 w-10" />
-            </div>
-          </div>
-        </div>
-
-        <p
-          v-else-if="showSearchResults && !displayedMedia?.length && !displayedPeople?.length"
-          class="text-white-50 m-auto w-fit text-sm"
-        >
-          По запросу «{{ searchQuery }}» ничего не найдено
-        </p>
-
-        <template v-else>
-          <h2 class="flex items-center gap-3 text-[32px] font-bold">
-            <NuxtLink v-if="isQueryActive" class="cursor-pointer">
-              Все результаты
-
-              <UIcon name="i-lucide-chevron-right" class="size-6" />
-            </NuxtLink>
-
-            <template v-else>Часто ищут</template>
-          </h2>
-
-          <div
-            v-if="displayedMedia?.length"
-            class="mt-6 grid grid-cols-3 gap-x-16 gap-y-6 max-lg:gap-x-8 max-md:grid-cols-2 max-md:gap-x-4"
-          >
-            <div v-for="media in displayedMedia" :key="media.id" class="flex min-w-0 gap-2.5">
-              <NuxtLink
-                :to="getMediaRoute(media)"
-                class="flex-none cursor-pointer"
-                @click="isOpen = false"
-              >
-                <img
-                  :src="getImageUrl(media.backdrop_path || media.poster_path)"
-                  :alt="media.title || media.name"
-                  class="pointer-events-none h-[75px] w-[154px] shrink-0 rounded-md bg-white/10 object-cover"
-                />
-              </NuxtLink>
-
-              <span class="text-sm text-white/80">{{ media.title || media.name }}</span>
-            </div>
-          </div>
-
-          <template v-if="displayedPeople?.length">
-            <h3 class="text-white-50 mt-10 text-sm font-semibold uppercase">Актёры и режиссёры</h3>
-
-            <div
-              class="mt-4 grid grid-cols-3 gap-x-15 gap-y-4 max-lg:gap-x-8 max-md:grid-cols-2 max-md:gap-x-4"
-            >
-              <div v-for="person in displayedPeople" :key="person.id" class="flex flex-col">
-                <span class="text-sm">
-                  {{ person.name }}
-                </span>
-
-                <span class="text-white-50 text-[10px]">
-                  {{ getPersonRole(person.known_for_department) }}
-                </span>
-              </div>
-            </div>
-          </template>
-        </template>
-      </div>
+      <LayoutSearchDrawerBody
+        :is-loading="searchStatus === SEARCH_STATUSES.LOADING"
+        :is-query-active="isQueryActive"
+        :show-empty="showSearchResults && !displayedMedia?.length && !displayedPeople?.length"
+        :query="searchQuery"
+        :media="displayedMedia"
+        :people="displayedPeople"
+        @select-media="isOpen = false"
+      />
     </template>
   </UDrawer>
 </template>
