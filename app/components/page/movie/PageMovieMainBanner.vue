@@ -11,7 +11,20 @@ const genresStore = useGenresStore()
 const movieGenres = computed(() => genresStore.getGenresNamesFromArr(props.movie?.genres ?? []))
 
 const movieInfo = computed(() => {
-  return `• ${formattedReleaseYear(props.movie?.release_date)}, ${movieGenres.value.toLowerCase()} • ${getProductionCountries(props.movie?.production_countries)} • ${formattedRuntime(props.movie?.runtime)}`
+  if (!props.movie) return ''
+
+  const year = props.movie.release_date ? formattedReleaseYear(props.movie.release_date) : ''
+  const yearAndGenres = [year, movieGenres.value].filter(Boolean).join(', ')
+  const countries = props.movie.production_countries?.length
+    ? getProductionCountries(props.movie.production_countries)
+    : ''
+  const runtime = props.movie.runtime ? formattedRuntime(props.movie.runtime) : ''
+
+  const parts = [yearAndGenres, countries, runtime].filter(Boolean)
+  if (!parts.length) return ''
+
+  const prefix = props.movie.vote_average ? '• ' : ''
+  return `${prefix}${parts.join(' • ')}`
 })
 </script>
 
@@ -23,8 +36,8 @@ const movieInfo = computed(() => {
       </h1>
 
       <ul class="flex gap-1">
-        <li class="text-accent">
-          {{ Number(movie?.vote_average).toFixed(1) }}
+        <li v-if="movie?.vote_average" class="text-accent">
+          {{ Number(movie.vote_average).toFixed(1) }}
         </li>
 
         <li class="text-white">

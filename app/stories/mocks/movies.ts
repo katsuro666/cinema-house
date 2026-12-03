@@ -1,3 +1,5 @@
+import type { MovieDetails200 } from '~/api/generated/model'
+
 export const mockMovies = [
   {
     id: 1,
@@ -63,3 +65,21 @@ export const mockCollections = [
     poster_path: '/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg'
   }
 ]
+
+export const mockMovieDetails: MovieDetails200 = {
+  id: 157336,
+  title: 'Интерстеллар',
+  vote_average: 8.6,
+  release_date: '2014-11-05',
+  runtime: 169,
+  backdrop_path: '/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+  genres: [
+    { id: 1, name: 'Приключения' },
+    { id: 2, name: 'Драма' },
+    { id: 3, name: 'Фантастика' }
+  ],
+  production_countries: [
+    { iso_3166_1: 'US', name: 'США' },
+    { iso_3166_1: 'GB', name: 'Великобритания' }
+  ]
+}
