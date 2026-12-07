@@ -1,24 +1,38 @@
-import { sentenceCase } from 'change-case'
 import { defineStore } from 'pinia'
-import { genreMovieList } from '~/api/generated/endpoints'
-import type { GenreMovieList200GenresItem, MovieDetails200GenresItem } from '~/api/generated/model'
+import { genreMovieList, genreTvList } from '~/api/generated/endpoints'
+import type {
+  GenreMovieList200GenresItem,
+  GenreTvList200GenresItem,
+  MovieDetails200GenresItem
+} from '~/api/generated/model'
 import { DEFAULT_LANGUAGE } from '~/constants/localization'
 
 export const useGenresStore = defineStore('genres-store', () => {
-  const genres = ref<GenreMovieList200GenresItem[]>([])
+  const moviesGenres = ref<GenreMovieList200GenresItem[]>([])
+  const tvGenres = ref<GenreTvList200GenresItem[]>([])
   const isGenresLoaded = ref(false)
 
   const fetchGenres = async () => {
     if (isGenresLoaded.value) return
 
-    const res = await genreMovieList({ language: DEFAULT_LANGUAGE })
+    const [moviesGenresRes, tvGenresRes] = await Promise.all([
+      genreMovieList({ language: DEFAULT_LANGUAGE }),
+      genreTvList({ language: DEFAULT_LANGUAGE })
+    ])
 
-    genres.value = res.data.genres ?? []
+    moviesGenres.value = moviesGenresRes.data.genres ?? []
+    tvGenres.value = tvGenresRes.data.genres ?? []
+
     isGenresLoaded.value = true
   }
 
   const genresMap = computed(() => {
-    return new Map(genres.value.map(({ id, name }) => [id, sentenceCase(name!)]))
+    const allGenres = [...moviesGenres.value, ...tvGenres.value]
+    return new Map(
+      allGenres
+        .filter((genre) => Boolean(genre.id && genre.name))
+        .map(({ id, name }) => [id, capitalize(name!)])
+    )
   })
 
   const getGenreName = (id?: number) => {
@@ -34,7 +48,8 @@ export const useGenresStore = defineStore('genres-store', () => {
   }
 
   return {
-    genres,
+    moviesGenres,
+    tvGenres,
     isGenresLoaded,
     fetchGenres,
     genresMap,

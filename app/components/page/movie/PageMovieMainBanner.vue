@@ -1,17 +1,39 @@
 <script setup lang="ts">
-import type { MovieDetails200 } from '~/api/generated/model'
+import type { MovieDetails200, TvSeriesDetails200 } from '~/api/generated/model'
 import { TMDB_IMAGE_SIZES } from '~/constants/tmdb'
 
 const props = defineProps<{
-  movie?: MovieDetails200
+  movie?: MovieDetails200 | TvSeriesDetails200
+  isTv?: boolean
 }>()
 
 const genresStore = useGenresStore()
 
+const title = computed(() => {
+  if (!props.movie) return ''
+  return isTvDetails(props.movie) ? props.movie.name : props.movie.title
+})
+
+const releaseDate = computed(() => {
+  if (!props.movie) return undefined
+  return isTvDetails(props.movie) ? props.movie.first_air_date : props.movie.release_date
+})
+
+const runtime = computed(() => {
+  if (!props.movie) return undefined
+  return isTvDetails(props.movie) ? props.movie.episode_run_time?.[0] : props.movie.runtime
+})
+
 const movieGenres = computed(() => genresStore.getGenresNamesFromArr(props.movie?.genres ?? []))
 
 const movieInfo = computed(() => {
-  return `• ${formattedReleaseYear(props.movie?.release_date)}, ${movieGenres.value.toLowerCase()} • ${getProductionCountries(props.movie?.production_countries)} • ${formattedRuntime(props.movie?.runtime)}`
+  const parts = [
+    `${formattedReleaseYear(releaseDate.value)}, ${movieGenres.value.toLowerCase()}`,
+    getProductionCountries(props.movie?.production_countries),
+    runtime.value ? formattedRuntime(runtime.value) : null
+  ].filter(Boolean)
+
+  return `• ${parts.join(' • ')}`
 })
 </script>
 
@@ -19,7 +41,7 @@ const movieInfo = computed(() => {
   <section class="relative z-5 min-h-[700px] pt-80 pb-11">
     <div class="relative z-5 flex flex-col gap-4">
       <h1 class="text-7xl font-extrabold">
-        {{ movie?.title }}
+        {{ title }}
       </h1>
 
       <ul class="flex gap-1">
@@ -34,7 +56,7 @@ const movieInfo = computed(() => {
 
       <div class="flex gap-4">
         <UButton
-          label="Смотреть фильм"
+          :label="`Смотреть ${isTv ? 'сериал' : 'фильм'}`"
           trailing-icon="i-lucide-play"
           color="accent"
           size="2xl"

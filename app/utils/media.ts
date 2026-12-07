@@ -1,4 +1,9 @@
-import type { TrendingAll200ResultsItem, SearchMulti200ResultsItem } from '~/api/generated/model'
+import type {
+  TrendingAll200ResultsItem,
+  SearchMulti200ResultsItem,
+  MovieDetails200,
+  TvSeriesDetails200
+} from '~/api/generated/model'
 import { ROUTES } from '~/constants/routes'
 
 export const isTVShow = (type?: string) => type?.toLowerCase() === 'tv'
@@ -9,5 +14,16 @@ export const getMediaRoute = (item: TrendingAll200ResultsItem | SearchMulti200Re
 }
 
 export const getProductionCountries = (countries?: { iso_3166_1?: string; name?: string }[]) => {
-  return countries?.length ? countries.map((country) => country.name).join(', ') : ''
+  return countries?.length
+    ? countries
+        .map((country) => country.name)
+        .filter(Boolean)
+        .join(', ')
+    : ''
+}
+
+export const isTvDetails = (
+  item?: MovieDetails200 | TvSeriesDetails200
+): item is TvSeriesDetails200 => {
+  return Boolean(item && 'name' in item)
 }
