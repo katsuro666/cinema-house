@@ -1,6 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@pinia/nuxt', '@nuxt/fonts', '@nuxt/test-utils/module'],
+  modules: [
+    '@nuxt/ui',
+    '@pinia/nuxt',
+    '@nuxt/fonts',
+    '@nuxt/test-utils/module',
+    '@nuxtjs/storybook'
+  ],
 
   pages: true,
 
@@ -18,6 +24,12 @@ export default defineNuxtConfig({
     theme: {
       colors: ['accent', 'white', 'white-50']
     }
+  },
+
+  colorMode: {
+    preference: 'dark',
+    fallback: 'dark',
+    classSuffix: ''
   },
 
   routeRules: {

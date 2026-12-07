@@ -1,0 +1,23 @@
+<script>
+  document.documentElement.classList.add('dark')
+
+  window.__NUXT__ = window.__NUXT__ || {}
+  window.__NUXT__.config = window.__NUXT__.config || {}
+  window.__NUXT__.config.app = Object.assign(
+    {
+      baseURL: '/',
+      buildAssetsDir: '/_nuxt/',
+      cdnURL: ''
+    },
+    window.__NUXT__.config.app
+  )
+  window.__NUXT__.config.public = window.__NUXT__.config.public || {}
+
+  window.__NUXT_COLOR_MODE__ = {
+    preference: 'dark',
+    value: 'dark',
+    getColorScheme: () => 'dark',
+    addColorScheme: () => {},
+    removeColorScheme: () => {}
+  }
+</script>

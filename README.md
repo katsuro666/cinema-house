@@ -4,10 +4,12 @@ Frontend онлайн кинотеатра на Nuxt 4 и Nuxt UI.
 
 ## Стек
 
-- Nuxt 4 + TypeScript
-- Tailwind CSS 4 + Nuxt UI
-- Pinia
-- ESLint + Prettier
+- **Фреймворк:** Nuxt 4 + TypeScript
+- **UI и стили:** Tailwind CSS 4 + Nuxt UI 4, Swiper, VueUse
+- **Состояние и API:** Pinia, Orval
+- **Витрина компонентов:** Storybook 11
+- **Тестирование:** Vitest + Happy DOM
+- **Качество кода:** Oxlint + Oxfmt + Lefthook
 
 ## Быстрый старт
 
@@ -20,23 +22,49 @@ pnpm dev
 
 ## Команды
 
+### Разработка и сборка
+
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm build
-pnpm preview
+pnpm dev              # запуск dev-сервера (http://localhost:3000)
+pnpm build            # сборка продакшн-версии
+pnpm preview          # предпросмотр продакшн-сборки
+pnpm generate:api     # генерация API-типов и клиентов через Orval
 ```
 
-## Структура
+### Storybook
+
+```bash
+pnpm storybook        # запуск витрины компонентов (http://localhost:6006)
+pnpm storybook:build  # сборка статической версии Storybook
+```
+
+### Тесты и проверка кода
+
+```bash
+pnpm test             # запуск юнит-тестов (Vitest)
+pnpm test:ui          # запуск тестов с визуальным интерфейсом
+pnpm lint             # проверка кода линтером (Oxlint)
+pnpm lint:fix         # автоисправление ошибок линтера
+pnpm fmt              # форматирование кода (Oxfmt)
+pnpm fmt:check        # проверка форматирования
+pnpm typecheck        # проверка типов TypeScript
+```
+
+## Структура проекта
 
 ```text
+.storybook/    # конфигурация Storybook
 app/
+  api/         # автоматически сгенерированные типы и запросы
   assets/      # стили и импортируемые ресурсы
-  components/  # переиспользуемые Vue-компоненты
-  pages/       # маршруты приложения
-  layouts/     # шаблоны страниц
+  components/  # переиспользуемые Vue-компоненты и их .stories.ts + test.ts
   composables/ # переиспользуемая логика
-  types/       # типы TypeScript
+  constants/   # проектные константы
+  layouts/     # шаблоны страниц
+  pages/       # маршруты приложения
+  stores/      # сторы приложения
+  stories/     # истории Storybook (компоненты Nuxt UI)
+  utils/       # переиспользуемые утилиты-хэлперы
 public/
   fonts/       # локальные шрифты
   images/      # статичные изображения

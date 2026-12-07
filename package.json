@@ -14,7 +14,9 @@
     "fmt:check": "oxfmt --check",
     "generate:api": "orval",
     "test": "vitest",
-    "test:ui": "vitest --ui"
+    "test:ui": "vitest --ui",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.147",
@@ -31,6 +33,9 @@
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.4.0",
+    "@nuxtjs/storybook": "next",
+    "@storybook-vue/nuxt": "11.0.0-alpha.2",
+    "@storybook/addon-docs": "11.0.0-rc.3",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
@@ -40,6 +45,7 @@
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
     "sass": "^1.108.2",
+    "storybook": "11.0.0-rc.3",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.3.13"
