@@ -29,14 +29,14 @@ const movieGenres = computed(() => genresStore.getGenresNamesFromArr(props.movie
 const movieInfo = computed(() => {
   if (!props.movie) return ''
 
-  const year = props.movie.release_date ? formattedReleaseYear(props.movie.release_date) : ''
+  const year = releaseDate.value ? formattedReleaseYear(releaseDate.value) : ''
   const yearAndGenres = [year, movieGenres.value].filter(Boolean).join(', ')
   const countries = props.movie.production_countries?.length
     ? getProductionCountries(props.movie.production_countries)
     : ''
-  const runtime = props.movie.runtime ? formattedRuntime(props.movie.runtime) : ''
+  const time = runtime.value ? formattedRuntime(runtime.value) : ''
 
-  const parts = [yearAndGenres, countries, runtime].filter(Boolean)
+  const parts = [yearAndGenres, countries, time].filter(Boolean)
   if (!parts.length) return ''
 
   const prefix = props.movie.vote_average ? '• ' : ''

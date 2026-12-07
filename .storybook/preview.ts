@@ -11,8 +11,8 @@ export default definePreview({
       setup() {
         const genresStore = useGenresStore()
 
-        if (!genresStore.genres.length) {
-          genresStore.genres = mockGenres
+        if (!genresStore.moviesGenres.length) {
+          genresStore.moviesGenres = mockGenres
           genresStore.isGenresLoaded = true
         }
       },
