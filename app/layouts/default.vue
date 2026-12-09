@@ -8,7 +8,7 @@
       <slot />
     </UMain>
 
-    <LayoutFooter />
+    <LazyLayoutFooter hydrate-on-visible />
   </div>
 </template>
 

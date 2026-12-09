@@ -66,7 +66,7 @@ const movieTitle = computed(() => {
   <div class="flex justify-between gap-25">
     <div class="flex flex-col gap-20">
       <PageMovieAbout :is-tv="isTv" :description="movie?.overview" />
-      <PageMovieReviews :reviews="reviews" />
+      <LazyPageMovieReviews hydrate-on-visible :reviews="reviews" />
     </div>
 
     <PageMovieMeta
@@ -76,5 +76,11 @@ const movieTitle = computed(() => {
     />
   </div>
 
-  <PageMovieSimilar class="mt-30" :name="movieTitle" :similar="similar" :is-tv="isTv" />
+  <LazyPageMovieSimilar
+    hydrate-on-visible
+    class="mt-30"
+    :name="movieTitle"
+    :similar="similar"
+    :is-tv="isTv"
+  />
 </template>

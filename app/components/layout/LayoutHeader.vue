@@ -66,5 +66,5 @@ const [isSearchOpened, toggleSearchOpen] = useToggle()
     </template>
   </UHeader>
 
-  <LayoutSearchDrawer v-model:open="isSearchOpened" />
+  <LazyLayoutSearchDrawer hydrate-on-visible v-model:open="isSearchOpened" />
 </template>

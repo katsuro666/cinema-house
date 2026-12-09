@@ -1,8 +1,8 @@
 <template>
   <PageHomeMainBanner />
   <PageHomeAdvantages />
-  <PageHomeCatalog />
-  <PageHomeCollections />
-  <PageHomeTariffs />
-  <PageHomeDiscounts />
+  <LazyPageHomeCatalog hydrate-on-visible />
+  <LazyPageHomeCollections hydrate-on-visible />
+  <LazyPageHomeTariffs hydrate-on-visible />
+  <LazyPageHomeDiscounts hydrate-on-visible />
 </template>

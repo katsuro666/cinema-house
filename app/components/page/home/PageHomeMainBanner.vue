@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ROUTES } from '~/constants/routes'
 
+useHead({
+  link: [{ rel: 'preload', as: 'image', href: '/images/banner-bg.png' }]
+})
+
 const router = useRouter()
 const goToMovie = (id: string) => {
   router.push(`${ROUTES.MOVIE}/${id}`)
