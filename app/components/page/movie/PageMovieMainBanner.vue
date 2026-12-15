@@ -101,6 +101,7 @@ const movieInfo = computed(() => {
     <img
       :src="getImageUrl(movie?.backdrop_path, TMDB_IMAGE_SIZES.ORIGINAL)"
       fetchpriority="high"
+      loading="eager"
       alt="Фоновое изображение"
       class="absolute inset-0 h-full w-full object-cover"
     />

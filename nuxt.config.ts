@@ -33,7 +33,17 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { prerender: true },
+    '/images/**': {
+      headers: {
+        'cache-control': 'public, max-age=604800'
+      }
+    },
+    '/fonts/**': {
+      headers: {
+        'cache-control': 'public, max-age=604800'
+      }
+    }
   },
 
   compatibilityDate: '2026-06-30',
@@ -59,5 +69,9 @@ export default defineNuxtConfig({
     public: {
       tmdbToken: import.meta.env.NUXT_TMDB_TOKEN
     }
+  },
+
+  nitro: {
+    compressPublicAssets: true
   }
 })

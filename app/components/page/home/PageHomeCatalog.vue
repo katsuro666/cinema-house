@@ -4,7 +4,10 @@ import { ROUTES } from '~/constants/routes'
 const router = useRouter()
 const { moviesGenres } = storeToRefs(useGenresStore())
 
-const { moviesByGenre } = useMoviesByGenres(computed(() => moviesGenres.value.slice(0, 5)))
+const { moviesByGenre } = useMoviesByGenres(
+  computed(() => moviesGenres.value.slice(0, 5)),
+  false
+)
 
 const goToMovie = (id: string) => {
   router.push(`${ROUTES.MOVIE}/${id}`)

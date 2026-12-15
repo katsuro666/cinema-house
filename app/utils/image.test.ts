@@ -11,7 +11,7 @@ describe('getImageUrl', () => {
   })
 
   it('Возвращает путь с предустановленным размером, если не передан 2й аргумент', () => {
-    expect(getImageUrl(path)).toBe(`${TMDB_IMAGE_PATH}${TMDB_IMAGE_SIZES.POSTER}${path}`)
+    expect(getImageUrl(path)).toBe(`${TMDB_IMAGE_PATH}${TMDB_IMAGE_SIZES.SLIDER}${path}`)
   })
 
   it('Возвращает путь с переданным размером, если передан 2й аргумент', () => {

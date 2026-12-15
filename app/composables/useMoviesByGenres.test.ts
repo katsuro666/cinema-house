@@ -41,16 +41,24 @@ describe('useMoviesByGenres', () => {
     const { moviesByGenre } = useMoviesByGenres(genres)
 
     expect(useDiscoverMoviesMock).toHaveBeenCalledTimes(2)
-    expect(useDiscoverMoviesMock).toHaveBeenNthCalledWith(1, {
-      with_genres: '28',
-      sort_by: 'vote_average.desc',
-      'vote_count.gte': 100
-    })
-    expect(useDiscoverMoviesMock).toHaveBeenNthCalledWith(2, {
-      with_genres: '12',
-      sort_by: 'vote_average.desc',
-      'vote_count.gte': 100
-    })
+    expect(useDiscoverMoviesMock).toHaveBeenNthCalledWith(
+      1,
+      {
+        with_genres: '28',
+        sort_by: 'vote_average.desc',
+        'vote_count.gte': 100
+      },
+      true
+    )
+    expect(useDiscoverMoviesMock).toHaveBeenNthCalledWith(
+      2,
+      {
+        with_genres: '12',
+        sort_by: 'vote_average.desc',
+        'vote_count.gte': 100
+      },
+      true
+    )
 
     expect(moviesByGenre.value).toEqual([
       {

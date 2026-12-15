@@ -1,14 +1,20 @@
 import type { GenreMovieList200GenresItem } from '~/api/generated/model'
 
-export const useMoviesByGenres = (genres: MaybeRefOrGetter<GenreMovieList200GenresItem[]>) => {
+export const useMoviesByGenres = (
+  genres: MaybeRefOrGetter<GenreMovieList200GenresItem[]>,
+  isSSR = true
+) => {
   const genresList = computed(() => toValue(genres))
 
   const queries = genresList.value.map((genre) => {
-    return useDiscoverMovies({
-      with_genres: String(genre.id),
-      sort_by: 'vote_average.desc',
-      'vote_count.gte': 100
-    })
+    return useDiscoverMovies(
+      {
+        with_genres: String(genre.id),
+        sort_by: 'vote_average.desc',
+        'vote_count.gte': 100
+      },
+      isSSR
+    )
   })
 
   const moviesByGenre = computed(() => {

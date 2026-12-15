@@ -27,7 +27,7 @@ const { data: movie } = await useAsyncData(`movie-${props.movieId}`, async () =>
   return (await movieDetails(props.movieId, { language: DEFAULT_LANGUAGE })).data
 })
 
-const { data: credits } = await useAsyncData(`movie-credits-${props.movieId}`, async () => {
+const { data: credits } = await useLazyAsyncData(`movie-credits-${props.movieId}`, async () => {
   if (isTv.value) {
     return (await tvSeriesAggregateCredits(props.movieId, { language: DEFAULT_LANGUAGE })).data
   }
@@ -35,23 +35,31 @@ const { data: credits } = await useAsyncData(`movie-credits-${props.movieId}`, a
   return (await movieCredits(props.movieId, { language: DEFAULT_LANGUAGE })).data
 })
 
-const { data: reviews } = await useAsyncData(`movie-reviews-${props.movieId}`, async () => {
-  // У многих фильмов нет русских отзывов, поэтому запрос для отзывов на английском
-  if (isTv.value) {
-    return (await tvSeriesReviews(props.movieId)).data.results?.reverse()
-  }
+const { data: reviews } = await useLazyAsyncData(
+  `movie-reviews-${props.movieId}`,
+  async () => {
+    // У многих фильмов нет русских отзывов, поэтому запрос для отзывов на английском
+    if (isTv.value) {
+      return (await tvSeriesReviews(props.movieId)).data.results?.reverse()
+    }
 
-  return (await movieReviews(props.movieId)).data.results?.reverse()
-})
+    return (await movieReviews(props.movieId)).data.results?.reverse()
+  },
+  { server: false }
+)
 
-const { data: similar } = await useAsyncData(`movie-similar-${props.movieId}`, async () => {
-  if (isTv.value) {
-    return (await tvSeriesSimilar(props.movieId.toString(), { language: DEFAULT_LANGUAGE })).data
-      .results
-  }
+const { data: similar } = await useLazyAsyncData(
+  `movie-similar-${props.movieId}`,
+  async () => {
+    if (isTv.value) {
+      return (await tvSeriesSimilar(props.movieId.toString(), { language: DEFAULT_LANGUAGE })).data
+        .results
+    }
 
-  return (await movieSimilar(props.movieId, { language: DEFAULT_LANGUAGE })).data.results
-})
+    return (await movieSimilar(props.movieId, { language: DEFAULT_LANGUAGE })).data.results
+  },
+  { server: false }
+)
 
 const movieTitle = computed(() => {
   if (!movie.value) return '-'
